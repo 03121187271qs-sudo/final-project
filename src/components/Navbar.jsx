@@ -13,7 +13,7 @@ function Navbar({
         className="logo"
         onClick={() => onNavigate("home")}
       >
-        VELORA
+        CARRYORA
       </button>
 
       <nav className="nav-links">
