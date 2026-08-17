@@ -164,7 +164,7 @@ function App() {
   if (loading) {
     return (
       <div className="loading">
-        Loading VELORA
+        Loading CARRYORA
       </div>
     );
   }

@@ -87,7 +87,7 @@ function Shop({
 
         <div>
           <span className="section-number">
-            VELORA COLLECTION
+            CAARYORA COLECTION
           </span>
 
           <h1>All Bags</h1>

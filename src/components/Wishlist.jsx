@@ -75,7 +75,7 @@ function Wishlist({
               <div className="wishlist-info">
 
                 <span>
-                  {product.category || "VELORA COLLECTION"}
+                  {product.category || "CARRYORA COLLECTION"}
                 </span>
 
                 <h2>

@@ -1,7 +1,4 @@
-/* =========================================================
-   VELORA — LUXURY LIGHT + DARK THEME
-   Clean typography • Bold navigation • Premium wine accents
-   ========================================================= */
+
 
 :root {
   --night: #f5efe8;
@@ -188,17 +185,10 @@ a {
 
   padding: 9px 0;
 
-  /*
-    Increased from 9px.
-    This makes the navbar much easier to read.
-  */
+ 
   font-size: 11px;
 
-  /*
-    Increased from normal/light.
-    This gives the exact stronger appearance
-    you asked for.
-  */
+ 
   font-weight: 700;
 
   letter-spacing: 1.35px;
@@ -274,14 +264,10 @@ a {
 
   color: #d0c0b8;
 
-  /*
-    Increased from 9px.
-  */
+  
   font-size: 10px;
 
-  /*
-    Bold and readable.
-  */
+ 
   font-weight: 700;
 
   letter-spacing: 1.1px;
@@ -399,14 +385,10 @@ a {
 
   color: white;
 
-  /*
-    Much clearer than the original 9px.
-  */
+ 
   font-size: 11px;
 
-  /*
-    Strong button text.
-  */
+
   font-weight: 800;
 
   letter-spacing: 1.25px;
@@ -1023,9 +1005,7 @@ a {
 
   color: var(--rose);
 
-  /*
-    Clearer button text.
-  */
+
   font-size: 10px;
 
   font-weight: 800;
@@ -2305,7 +2285,7 @@ footer p {
 }
 
 footer::before {
-  content: "VELORA";
+  content: "CARRYORA";
 
   position: absolute;
 
@@ -2608,9 +2588,7 @@ footer::before {
     width: 100%;
   }
 
-  /*
-    Keep buttons readable on very small screens.
-  */
+  
   .primary-button,
   .checkout-button,
   .place-order-button,

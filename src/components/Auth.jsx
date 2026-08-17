@@ -52,7 +52,7 @@ function Auth({ user, onSuccess }) {
           throw new Error("Unable to log in.");
         }
 
-        setSuccess("Welcome back to VELORA.");
+        setSuccess("Welcome back to CARRYORA.");
 
         if (onSuccess) {
           onSuccess();
@@ -81,7 +81,7 @@ function Auth({ user, onSuccess }) {
 
       if (data?.session) {
         setSuccess(
-          "Your VELORA account has been created!"
+          "Your CARRYORA account has been created!"
         );
 
         if (onSuccess) {
@@ -176,7 +176,7 @@ function Auth({ user, onSuccess }) {
             <h1>
               Welcome to
               <br />
-              <em>VELORA.</em>
+              <em>CARRYORA.</em>
             </h1>
 
             <p>
@@ -241,7 +241,7 @@ function Auth({ user, onSuccess }) {
         <div className="auth-brand">
 
           <span className="section-number">
-            VELORA MEMBERS
+            CARRYORA MEMBERS
           </span>
 
           <h1>
@@ -251,7 +251,7 @@ function Auth({ user, onSuccess }) {
           </h1>
 
           <p>
-            Create your VELORA account
+            Create your CARRYORA account
             and enjoy a seamless shopping
             experience.
           </p>
@@ -286,7 +286,7 @@ function Auth({ user, onSuccess }) {
             <span className="section-number">
               {isLogin
                 ? "WELCOME BACK"
-                : "JOIN VELORA"}
+                : "JOIN CARRYORA"}
             </span>
 
             <h2>

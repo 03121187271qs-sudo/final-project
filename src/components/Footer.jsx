@@ -2,7 +2,7 @@ function Footer() {
   return (
     <footer>
       <p>
-        © 2026 VELORA — Contemporary
+        © 2026 BAG GLOSSARY— Contemporary
         Luxury Bags
       </p>
     </footer>

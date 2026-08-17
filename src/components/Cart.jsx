@@ -58,7 +58,7 @@ function Cart({
 
           <p>
             Discover something beautiful
-            from the VELORA collection.
+            from the CARRYORA collection.
           </p>
 
           <button
