@@ -11,6 +11,7 @@ import Wishlist from "./components/Wishlist";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
 import Checkout from "./pages/Checkout";
+import AddProduct from "./pages/AddProduct";
 
 import { supabase } from "./supabase/supabaseClient";
 
@@ -47,7 +48,6 @@ function App() {
     } = await supabase.auth.getUser();
 
     setUser(user);
-
     setLoading(false);
   }
 
@@ -158,6 +158,14 @@ function App() {
   }
 
   function goTo(pageName) {
+    if (
+      pageName === "add-product" &&
+      !user
+    ) {
+      setPage("auth");
+      return;
+    }
+
     setPage(pageName);
   }
 
@@ -170,7 +178,8 @@ function App() {
   }
 
   const cartCount = cart.reduce(
-    (total, item) => total + item.quantity,
+    (total, item) =>
+      total + item.quantity,
     0
   );
 
@@ -193,7 +202,9 @@ function App() {
             onNavigate={goTo}
             onAddToCart={addToCart}
             wishlist={wishlist}
-            onToggleWishlist={toggleWishlist}
+            onToggleWishlist={
+              toggleWishlist
+            }
           />
         )}
 
@@ -201,7 +212,10 @@ function App() {
           <Shop
             onAddToCart={addToCart}
             wishlist={wishlist}
-            onToggleWishlist={toggleWishlist}
+            onToggleWishlist={
+              toggleWishlist
+            }
+            user={user}
           />
         )}
 
@@ -230,8 +244,15 @@ function App() {
           <Auth
             user={user}
             onSuccess={() =>
-              setPage("checkout")
+              setPage("home")
             }
+          />
+        )}
+
+        {page === "add-product" && (
+          <AddProduct
+            user={user}
+            onNavigate={goTo}
           />
         )}
 
@@ -239,7 +260,9 @@ function App() {
           <Checkout
             cart={cart}
             user={user}
-            onBack={() => setPage("cart")}
+            onBack={() =>
+              setPage("cart")
+            }
             onComplete={() => {
               setCart([]);
               setPage("home");

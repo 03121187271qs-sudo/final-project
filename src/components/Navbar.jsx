@@ -11,7 +11,9 @@ function Navbar({
 
       <button
         className="logo"
-        onClick={() => onNavigate("home")}
+        onClick={() =>
+          onNavigate("home")
+        }
       >
         CARRYORA
       </button>
@@ -19,28 +21,51 @@ function Navbar({
       <nav className="nav-links">
 
         <button
-          onClick={() => onNavigate("home")}
+          onClick={() =>
+            onNavigate("home")
+          }
         >
           Home
         </button>
 
         <button
-          onClick={() => onNavigate("shop")}
+          onClick={() =>
+            onNavigate("shop")
+          }
         >
           Collection
         </button>
 
         <button
-          onClick={() => onNavigate("wishlist")}
+          onClick={() =>
+            onNavigate("wishlist")
+          }
         >
           Wishlist ({wishlistCount})
         </button>
 
         <button
-          onClick={() => onNavigate("cart")}
+          onClick={() =>
+            onNavigate("cart")
+          }
         >
           Cart ({cartCount})
         </button>
+
+        {user && (
+          <button
+            className={
+              currentPage === "add-product"
+                ? "active"
+                : ""
+            }
+            onClick={() =>
+              onNavigate("add-product")
+            }
+          >
+            Add Product
+          </button>
+        )}
 
       </nav>
 
@@ -56,7 +81,9 @@ function Navbar({
         ) : (
           <button
             className="cart-nav-button"
-            onClick={() => onNavigate("auth")}
+            onClick={() =>
+              onNavigate("auth")
+            }
           >
             Login
           </button>
@@ -64,7 +91,9 @@ function Navbar({
 
         <button
           className="cart-nav-button"
-          onClick={() => onNavigate("cart")}
+          onClick={() =>
+            onNavigate("cart")
+          }
         >
           Bag
           <span>{cartCount}</span>

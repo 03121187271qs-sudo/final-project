@@ -1,78 +1,109 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import ProductCard from "../components/ProductCard";
 
-const products = [
-  {
-    id: 1,
-    name: "Noir Shoulder Bag",
-    price: 129,
-    category: "Shoulder Bag",
-    image:
-      "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 2,
-    name: "Luna Mini Bag",
-    price: 99,
-    category: "Mini Bag",
-    image:
-      "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 3,
-    name: "Élan Tote",
-    price: 159,
-    category: "Tote Bag",
-    image:
-      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 4,
-    name: "Sienna Crossbody",
-    price: 119,
-    category: "Crossbody",
-    image:
-      "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 5,
-    name: "Muse Handbag",
-    price: 179,
-    category: "Handbag",
-    image:
-      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=85",
-  },
-  {
-    id: 6,
-    name: "Aster Clutch",
-    price: 89,
-    category: "Clutch",
-    image:
-      "https://images.unsplash.com/photo-1591561954557-26941169b49e?auto=format&fit=crop&w=900&q=85",
-  },
-];
+import { supabase } from "../supabase/supabaseClient";
 
 function Shop({
   onAddToCart,
   wishlist,
   onToggleWishlist,
+  user,
 }) {
-  const [search, setSearch] = useState("");
+  const [products, setProducts] = useState([]);
+
+  const [search, setSearch] =
+    useState("");
 
   const [category, setCategory] =
     useState("All");
+
+  const [loading, setLoading] =
+    useState(true);
+
+  const [error, setError] =
+    useState("");
+
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
+  async function loadProducts() {
+    setLoading(true);
+    setError("");
+
+    const {
+      data,
+      error,
+    } = await supabase
+      .from("products")
+      .select("*")
+      .order("created_at", {
+        ascending: false,
+      });
+
+    if (error) {
+      console.error(
+        "Products Error:",
+        error
+      );
+
+      setError(
+        "Unable to load products."
+      );
+
+      setLoading(false);
+      return;
+    }
+
+    setProducts(data || []);
+    setLoading(false);
+  }
+
+  async function deleteProduct(productId) {
+    if (!user) return;
+
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this product?"
+    );
+
+    if (!confirmed) return;
+
+    const { error } =
+      await supabase
+        .from("products")
+        .delete()
+        .eq("id", productId);
+
+    if (error) {
+      alert(
+        error.message ||
+          "Unable to delete product."
+      );
+      return;
+    }
+
+    setProducts((current) =>
+      current.filter(
+        (product) =>
+          product.id !== productId
+      )
+    );
+  }
 
   const filteredProducts =
     products.filter((product) => {
       const matchesSearch =
         product.name
           .toLowerCase()
-          .includes(search.toLowerCase());
+          .includes(
+            search.toLowerCase()
+          );
 
       const matchesCategory =
         category === "All" ||
-        product.category === category;
+        product.category ===
+          category;
 
       return (
         matchesSearch &&
@@ -87,10 +118,12 @@ function Shop({
 
         <div>
           <span className="section-number">
-            CAARYORA COLECTION
+            CARRYORA COLLECTION
           </span>
 
-          <h1>All Bags</h1>
+          <h1>
+            All Bags
+          </h1>
         </div>
 
         <p>
@@ -144,22 +177,73 @@ function Shop({
 
       </div>
 
+      {loading && (
+        <div className="loading">
+          Loading CARRYORA collection...
+        </div>
+      )}
+
+      {error && (
+        <div className="auth-error">
+          {error}
+        </div>
+      )}
+
+      {!loading &&
+        filteredProducts.length === 0 && (
+          <div className="empty-state">
+            <h2>
+              No products found.
+            </h2>
+
+            <p>
+              Try another search or category.
+            </p>
+          </div>
+        )}
+
       <div className="product-grid">
 
-        {filteredProducts.map((product) => (
-          <ProductCard
-            key={product.id}
-            product={product}
-            onAddToCart={onAddToCart}
-            isWishlisted={wishlist.some(
-              (item) =>
-                item.id === product.id
-            )}
-            onToggleWishlist={
-              onToggleWishlist
-            }
-          />
-        ))}
+        {filteredProducts.map(
+          (product) => (
+            <div
+              className="product-wrapper"
+              key={product.id}
+            >
+
+              <ProductCard
+                product={product}
+                onAddToCart={
+                  onAddToCart
+                }
+                isWishlisted={wishlist.some(
+                  (item) =>
+                    item.id ===
+                    product.id
+                )}
+                onToggleWishlist={
+                  onToggleWishlist
+                }
+              />
+
+              {user &&
+                product.created_by ===
+                  user.id && (
+                  <button
+                    className="delete-product-button"
+                    onClick={() =>
+                      deleteProduct(
+                        product.id
+                      )
+                    }
+                  >
+                    Delete My Product
+                  </button>
+                )}
+
+            </div>
+          )
+        )}
 
       </div>
 
