@@ -98,6 +98,7 @@ function Navbar({
           Bag
           <span>{cartCount}</span>
         </button>
+        
 
       </div>
 
